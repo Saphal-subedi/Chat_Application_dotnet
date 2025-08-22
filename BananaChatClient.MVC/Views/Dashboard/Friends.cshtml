@@ -1,0 +1,337 @@
+@{
+    ViewData["Title"] = "Friends";
+    Layout = "_Layout";
+}
+
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="dashboard-sidebar">
+        <div class="dashboard-header">
+            <h3><i class="bi bi-chat-dots"></i> BananaChat</h3>
+        </div>
+        <nav class="dashboard-nav">
+            <div class="nav-item">
+                <a href="@Url.Action("Index", "Dashboard")" class="nav-link">
+                    <i class="bi bi-house"></i>
+                    Dashboard
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="@Url.Action("Friends", "Dashboard")" class="nav-link active">
+                    <i class="bi bi-people"></i>
+                    Friends
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="@Url.Action("Profile", "Dashboard")" class="nav-link">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="@Url.Action("Settings", "Dashboard")" class="nav-link">
+                    <i class="bi bi-gear"></i>
+                    Settings
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <div class="dashboard-topbar">
+            <div class="d-flex align-items-center">
+                <button id="menuToggle" class="btn btn-outline-secondary d-lg-none me-3">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h4 class="mb-0">Friends</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFriendModal">
+                    <i class="bi bi-person-plus me-2"></i>Add Friend
+                </button>
+                
+                @if (ViewBag.FriendSummary?.PendingRequests > 0)
+                {
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger ms-1">@ViewBag.FriendSummary.PendingRequests</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#friendRequests" onclick="switchToRequests()">@ViewBag.FriendSummary.PendingRequests new friend request(s)</a></li>
+                    </ul>
+                </div>
+                }
+                
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                        <div class="chat-avatar">
+                            <span id="userAvatar">@(ViewBag.Username?.Substring(0, 1).ToUpper() ?? "U")</span>
+                        </div>
+                        <span id="userName">@(ViewBag.Username ?? "User")</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="@Url.Action("Profile", "Dashboard")">
+                            <i class="bi bi-person me-2"></i>Profile
+                        </a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Settings", "Dashboard")">
+                            <i class="bi bi-gear me-2"></i>Settings
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Logout", "Auth")">
+                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="friends-container">
+                <div class="friends-header">
+                    <h5 class="mb-0">Manage Your Friends</h5>
+                </div>
+                
+                <div class="friends-tabs">
+                    <button class="friends-tab active" data-target="friendsList">
+                        <i class="bi bi-people me-2"></i>Friends List
+                        @if (ViewBag.Friends != null)
+                        {
+                            <span class="badge bg-primary ms-2">@ViewBag.Friends.Count</span>
+                        }
+                    </button>
+                    <button class="friends-tab" data-target="friendRequests">
+                        <i class="bi bi-person-plus me-2"></i>Friend Requests
+                        @if (ViewBag.FriendRequests != null && ViewBag.FriendRequests.Count > 0)
+                        {
+                            <span class="badge bg-danger ms-2">@ViewBag.FriendRequests.Count</span>
+                        }
+                    </button>
+                </div>
+                
+                <div class="friends-content">
+                    <!-- Friends List -->
+                    <div id="friendsList" class="friends-section">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6>Your Friends</h6>
+                            <div class="input-group" style="max-width: 300px;">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control" id="friendsSearch" placeholder="Search friends...">
+                            </div>
+                        </div>
+                        
+                        @if (ViewBag.Friends != null && ViewBag.Friends.Count > 0)
+                        {
+                            <div class="row" id="friendsListContainer">
+                                @foreach (var friend in ViewBag.Friends)
+                                {
+                                    <div class="col-md-6 col-lg-4 mb-3 friend-item" data-username="@friend.Username.ToLower()">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <div class="chat-avatar @(friend.IsOnline ? "online" : "") me-3">
+                                                        @friend.Username.Substring(0, 1).ToUpper()
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="mb-1">@friend.Username</h6>
+                                                        <small class="@(friend.IsOnline ? "text-success" : "text-muted")">
+                                                            @(friend.IsOnline ? "Online" : $"Last seen {friend.LastSeen:MMM dd, HH:mm}")
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex gap-2">
+                                                    <a href="@Url.Action("Chat", "Dashboard", new { friendId = friend.Id })" class="btn btn-primary btn-sm flex-fill">
+                                                        <i class="bi bi-chat me-1"></i>Chat
+                                                    </a>
+                                                    @if (friend.UnreadMessageCount > 0)
+                                                    {
+                                                        <span class="badge bg-danger">@friend.UnreadMessageCount</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-5">
+                                <div class="banana-icon mb-3" style="font-size: 3rem;">🍌</div>
+                                <h5>No friends yet</h5>
+                                <p class="text-muted">Start by adding some friends to begin chatting!</p>
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFriendModal">
+                                    <i class="bi bi-person-plus me-2"></i>Add Your First Friend
+                                </button>
+                        </div>
+                        }
+                    </div>
+                    
+                    <!-- Friend Requests -->
+                    <div id="friendRequests" class="friends-section" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6>Pending Requests</h6>
+                        </div>
+                        
+                        @if (ViewBag.FriendRequests != null && ViewBag.FriendRequests.Count > 0)
+                        {
+                        <div id="friendRequestsContainer">
+                                @foreach (var request in ViewBag.FriendRequests)
+                                {
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="chat-avatar me-3">
+                                                        @request.SenderUsername.Substring(0, 1).ToUpper()
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1">@request.SenderUsername</h6>
+                                                        <small class="text-muted">@request.SenderEmail</small>
+                                                        <br>
+                                                        <small class="text-muted">Sent @request.SentAt.ToString("MMM dd, HH:mm")</small>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex gap-2">
+                                                    <form asp-action="UpdateFriendRequest" method="post" style="display: inline;">
+                                                        <input type="hidden" name="RequestId" value="@request.Id" />
+                                                        <input type="hidden" name="Status" value="Accepted" />
+                                                        <button type="submit" class="btn btn-success btn-sm">
+                                                            <i class="bi bi-check me-1"></i>Accept
+                                                        </button>
+                                                    </form>
+                                                    <form asp-action="UpdateFriendRequest" method="post" style="display: inline;">
+                                                        <input type="hidden" name="RequestId" value="@request.Id" />
+                                                        <input type="hidden" name="Status" value="Rejected" />
+                                                        <button type="submit" class="btn btn-danger btn-sm">
+                                                            <i class="bi bi-x me-1"></i>Reject
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-5">
+                                <div class="banana-icon mb-3" style="font-size: 3rem;">📧</div>
+                                <h5>No pending requests</h5>
+                                <p class="text-muted">You're all caught up!</p>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Friend Modal -->
+<div class="modal fade" id="addFriendModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Friend</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="SendFriendRequest" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="ReceiverEmail" class="form-label">Friend's Email Address</label>
+                        <input type="email" class="form-control" id="ReceiverEmail" name="ReceiverEmail" 
+                               placeholder="friend@example.com" required>
+                        <div class="form-text">Enter the email address of the person you want to add as a friend.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-person-plus me-2"></i>Send Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchToRequests() {
+    const requestsTab = document.querySelector('[data-target="friendRequests"]');
+    const requestsSection = document.getElementById('friendRequests');
+    const friendsTab = document.querySelector('[data-target="friendsList"]');
+    const friendsSection = document.getElementById('friendsList');
+    
+    // Remove active class from friends tab
+    friendsTab.classList.remove('active');
+    friendsSection.style.display = 'none';
+    
+    // Add active class to requests tab
+    requestsTab.classList.add('active');
+    requestsSection.style.display = 'block';
+}
+
+// Initialize friends tabs
+document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.friends-tab');
+    const sections = document.querySelectorAll('.friends-section');
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const target = this.getAttribute('data-target');
+            
+            // Remove active class from all tabs
+            tabs.forEach(t => t.classList.remove('active'));
+            sections.forEach(s => s.style.display = 'none');
+            
+            // Add active class to clicked tab
+            this.classList.add('active');
+            
+            // Show target section
+            const targetSection = document.getElementById(target);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+        });
+    });
+    
+    // Friends search functionality
+    const searchInput = document.getElementById('friendsSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const friendItems = document.querySelectorAll('.friend-item');
+            
+            friendItems.forEach(item => {
+                const username = item.getAttribute('data-username');
+                if (username.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    }
+});
+</script> 

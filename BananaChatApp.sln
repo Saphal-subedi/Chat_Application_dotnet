@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChat.API", "BananaChat.API\BananaChat.API.csproj", "{7F4FD510-FB6A-4770-8210-2E25DC3B2FFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChat.Test", "BananaChat.Test\BananaChat.Test.csproj", "{7A49DEA6-EC0E-47A5-8F58-DA1D260B6409}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChat.Tools", "BananaChat.Tools\BananaChat.Tools.csproj", "{C7B5C88D-588C-4B8D-ABA2-FFE830F0B9FA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChatClient.Console", "BananaChatClient.Console\BananaChatClient.Console.csproj", "{58C340D1-4BA8-435D-B820-8FCEF91B2B38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChatClient.MVC", "BananaChatClient.MVC\BananaChatClient.MVC.csproj", "{515B985F-F9DE-40D5-B226-2A30CF2E68F5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BananaChatClient.RazorPage", "BananaChatClient.RazorPage\BananaChatClient.RazorPage.csproj", "{7685257D-4CB3-4FFF-A115-1381D3EF88CD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7F4FD510-FB6A-4770-8210-2E25DC3B2FFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F4FD510-FB6A-4770-8210-2E25DC3B2FFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F4FD510-FB6A-4770-8210-2E25DC3B2FFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F4FD510-FB6A-4770-8210-2E25DC3B2FFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A49DEA6-EC0E-47A5-8F58-DA1D260B6409}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A49DEA6-EC0E-47A5-8F58-DA1D260B6409}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A49DEA6-EC0E-47A5-8F58-DA1D260B6409}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A49DEA6-EC0E-47A5-8F58-DA1D260B6409}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7B5C88D-588C-4B8D-ABA2-FFE830F0B9FA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7B5C88D-588C-4B8D-ABA2-FFE830F0B9FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7B5C88D-588C-4B8D-ABA2-FFE830F0B9FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7B5C88D-588C-4B8D-ABA2-FFE830F0B9FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58C340D1-4BA8-435D-B820-8FCEF91B2B38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58C340D1-4BA8-435D-B820-8FCEF91B2B38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58C340D1-4BA8-435D-B820-8FCEF91B2B38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58C340D1-4BA8-435D-B820-8FCEF91B2B38}.Release|Any CPU.Build.0 = Release|Any CPU
+		{515B985F-F9DE-40D5-B226-2A30CF2E68F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{515B985F-F9DE-40D5-B226-2A30CF2E68F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{515B985F-F9DE-40D5-B226-2A30CF2E68F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{515B985F-F9DE-40D5-B226-2A30CF2E68F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7685257D-4CB3-4FFF-A115-1381D3EF88CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7685257D-4CB3-4FFF-A115-1381D3EF88CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7685257D-4CB3-4FFF-A115-1381D3EF88CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7685257D-4CB3-4FFF-A115-1381D3EF88CD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

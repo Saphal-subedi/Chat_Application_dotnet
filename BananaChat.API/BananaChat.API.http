@@ -1,0 +1,6 @@
+@BananaChat.API_HostAddress = http://localhost:5242
+
+GET {{BananaChat.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

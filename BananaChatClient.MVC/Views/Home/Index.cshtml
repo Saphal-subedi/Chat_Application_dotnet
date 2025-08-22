@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "BananaChat - Fun Chat App";
+}
+
+<div class="home-container">
+    <!-- Floating Bananas Background -->
+    <div class="floating-bananas">
+        <div class="banana banana-1">🍌</div>
+        <div class="banana banana-2">🍌</div>
+        <div class="banana banana-3">🍌</div>
+        <div class="banana banana-4">🍌</div>
+        <div class="banana banana-5">🍌</div>
+        <div class="banana banana-6">🍌</div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="banana-logo">🍌</div>
+                <h1 class="hero-title">BananaChat</h1>
+                <p class="hero-subtitle">The Most Fun Chat App Ever!</p>
+            </div>
+            
+            <div class="hero-features">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Real-time Chat</h3>
+                    <p>Chat with friends instantly</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Friend Management</h3>
+                    <p>Add and manage your friends</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your messages are encrypted</p>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-lg hero-btn">
+                    Get Started
+                </a>
+                <a href="@Url.Action("Login", "Auth")" class="btn btn-success btn-lg hero-btn">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fun Stats Section -->
+    <div class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-target="1000">0</div>
+                <div class="stat-label">Happy Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="50000">0</div>
+                <div class="stat-label">Messages Sent</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="99">0</div>
+                <div class="stat-label">% Uptime</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fun Chat Preview -->
+    <div class="chat-preview">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-avatar">🍌</div>
+                <div class="chat-info">
+                    <div class="chat-name">BananaBot</div>
+                    <div class="chat-status">Online</div>
+                </div>
+            </div>
+            <div class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <div class="message-text">Hey there! 🍌 Ready to chat?</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+                <div class="message user-message">
+                    <div class="message-content">
+                        <div class="message-text">Absolutely! This app is bananas! 🍌</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <div class="message-text">Haha! I love the pun! 😄</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fun Footer -->
+    <div class="fun-footer">
+        <div class="footer-content">
+            <p>Made with 🍌 and ❤️ for fun conversations!</p>
+            <div class="footer-emojis">
+                <span>😊</span>
+                <span>🎉</span>
+                <span>🚀</span>
+                <span>💫</span>
+            </div>
+        </div>
+    </div>
+</div>
